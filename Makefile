@@ -1,3 +1,3 @@
 .PHONY: test
 test:
-	python -m pytest tests
+	uv run --locked python -m pytest tests

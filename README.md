@@ -29,28 +29,19 @@ If you’d like to improve `tmgit`:
 
 ### Running the tests
 
-From the repository root, use Python 3.14 or newer with Git on your PATH.
-Create a virtual environment once and activate it in each new shell:
+With uv and Git on your PATH, run this from the repository root.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-In PowerShell, activate with `.\.venv\Scripts\Activate.ps1` instead of `source`.
-
-Install the local package and pytest in the active environment, then run the suite:
-
-```bash
-python -m pip install -e . pytest
 make test
 ```
 
-Without Make, run `python -m pytest tests` directly. To run just the send tests,
-use `python -m pytest tests/test_send.py`.
+The target uses uv to set up the project environment with Python 3.14 and
+the locked development dependencies, including pytest. No activation is needed.
+Without Make, run `uv run --locked python -m pytest tests` directly.
+To run just the send tests, use `uv run --locked python -m pytest tests/test_send.py`.
 
 Pytest discovers the existing `unittest` cases. You can also run them with
-`python -m unittest discover -s tests`. The send tests use a temporary Git
+`uv run --locked python -m unittest discover -s tests`. The send tests use a temporary Git
 repository and mock commits and pushes. No remote or credentials are needed.
 
 ---
